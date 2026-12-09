@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142538"><meta name="description" content="PLC LD Studio — simulador educativo Ladder e automação industrial 2D.">
+<title>PLC LD Studio v0.3</title><link rel="icon" href="assets/icon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark">LD</div><div><b>PLC LD Studio</b><small>EDUCATIONAL AUTOMATION</small></div><button id="collapse" class="icon">‹</button></div>
+<div class="search">⌕ <input id="menuSearch" placeholder="Pesquisar"></div>
+<nav>
+<div class="navlabel">WORKSPACE</div>
+<button class="nav active" data-page="editor">▦ <span>Editor Ladder</span></button>
+<button class="nav" data-page="plant">◉ <span>Simulação 2D</span></button>
+<button class="nav" data-page="variables">▤ <span>Tabela de variáveis</span></button>
+<button class="nav" data-page="library">▧ <span>Biblioteca</span></button>
+<div class="navlabel">APRENDIZAGEM</div>
+<button class="nav" data-page="academy">▣ <span>Academia PLC</span></button>
+<button class="nav" data-page="diagnostics">⌁ <span>Diagnóstico</span></button>
+<div class="navlabel">PROJECTO</div>
+<button class="nav" data-page="settings">⚙ <span>Regras e definições</span></button>
+</nav>
+<div class="sidebottom"><i></i> Motor PLC local <small>v0.3.0 · EDU</small></div></aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">AUTOMAÇÃO INDUSTRIAL / FORMAÇÃO</div><h1 id="pageTitle">Editor Ladder</h1></div><div class="actions"><span class="pill" id="cpuPill">● STOP</span><button class="icon" id="theme">◐</button><button class="btn primary" id="save">Guardar projecto</button></div></header>
+<section class="page show" id="page-editor">
+<div class="intro"><div><h2>Construa, ligue e teste a sua lógica</h2><p>Arraste componentes para os rungs, edite propriedades e acompanhe o ciclo PLC.</p></div><input id="projectName" value="Motor START / STOP" aria-label="Nome do projecto"></div>
+<div class="toolbar"><div class="toolset">
+<button class="tool" draggable="true" data-type="NO">＋ NO</button><button class="tool" draggable="true" data-type="NC">＋ NC</button><button class="tool" draggable="true" data-type="COIL">＋ Bobina Q</button><button class="tool" draggable="true" data-type="MCOIL">＋ Memória M</button><button class="tool" draggable="true" data-type="TON">＋ TON</button><button class="tool" draggable="true" data-type="TOF">＋ TOF</button><button class="tool" draggable="true" data-type="TP">＋ TP</button><button class="tool" draggable="true" data-type="CTU">＋ CTU</button><button class="tool" draggable="true" data-type="CTD">＋ CTD</button><button class="tool" draggable="true" data-type="CTUD">＋ CTUD</button><button class="tool" draggable="true" data-type="CMP">＋ Comparador</button><button class="tool" draggable="true" data-type="ADD">＋ ADD</button>
+</div><div class="toolset right"><label>Vista <select id="viewMode"><option value="symbol">Símbolos LD</option><option value="png">Ilustração PNG</option><option value="mixed">Mista</option></select></label><button class="tool" id="newRung">＋ Rung</button><button class="tool" id="newBranch">⑂ Paralelo</button></div></div>
+<div class="layout">
+<section class="card editor"><div class="cardhead"><div><b>MAIN · OB1</b><small>Editor gráfico · arrastar e soltar</small></div><div class="headright"><button class="mini" id="undo">↶</button><button class="mini" id="redo">↷</button><button class="mini" id="zoomOut">−</button><span id="zoom">100%</span><button class="mini" id="zoomIn">＋</button></div></div>
+<div class="canvas-scroll"><div class="ladder" id="ladder"><div class="bus">L+</div><div id="rungs"></div><div class="bus">L−</div></div></div>
+<div class="editorfoot"><span>Solte componentes nos espaços tracejados. Clique num elemento para editar.</span><span id="editorMsg">Pronto.</span></div></section>
+<aside class="card inspector"><div class="cardhead"><div><b>Propriedades</b><small id="selectionType">Nenhum elemento seleccionado</small></div></div><div id="properties" class="properties"><div class="empty">◇<b>Seleccione um componente</b><small>As propriedades aparecem aqui.</small></div></div>
+<div class="divider"></div><b class="sectiontitle">ENTRADAS DIGITAIS</b><div class="io">
+<label><span><b>I0.0</b> START</span><input type="checkbox" id="I00"></label><label><span><b>I0.1</b> STOP / OK</span><input type="checkbox" id="I01" checked></label><label><span><b>I0.2</b> SENSOR B1</span><input type="checkbox" id="I02"></label><label><span><b>I0.3</b> RESET</span><input type="checkbox" id="I03"></label>
+</div><div class="divider"></div><b class="sectiontitle">SAÍDAS / MEMÓRIAS</b><div class="io readouts"><div><span>Q0.0 · KM1</span><b id="q00">0 · OFF</b></div><div><span>Q0.1 · LÂMPADA</span><b id="q01">0 · OFF</b></div><div><span>M0.0 · MEMÓRIA</span><b id="m00">0 · OFF</b></div></div></aside></div>
+<div class="runbar"><button class="btn" id="reset">↺ Reset</button><button class="btn" id="step">▸ Ciclo único</button><button class="btn primary" id="run">▶ RUN</button><label>Velocidade <input id="speed" type="range" min="1" max="20" value="10"><span id="speedLabel">10×</span></label><span id="scanInfo">Scan: 0 ms · 0 ciclos</span></div>
+</section>
+<section class="page" id="page-plant"><div class="intro"><div><h2>Ambiente industrial 2D</h2><p>Os equipamentos acompanham os estados das saídas calculadas pelo programa Ladder.</p></div><span class="tag">SIMULAÇÃO VISUAL</span></div>
+<div class="plantgrid"><div class="card plant"><div class="planthead"><b>LINHA DE PRODUÇÃO · CÉLULA 01</b><span id="plantState">PARADA</span></div>
+<div class="scene"><div class="ceiling"></div><div class="pipes"></div><div class="lamp" id="lamp"><i></i><small>L1</small></div><div class="contactor" id="contactor"><div class="coil">KM1</div><div class="contacts"><i></i><i></i><i></i></div><small>CONTACTOR</small></div><div class="motor" id="motor"><div class="motorbody"><div class="fan">M</div></div><div class="shaft"></div><small>MOTOR M1</small></div><div class="conveyor"><div class="belt"><div class="rollers"></div><div class="box" id="productBox"></div></div><div class="sensor" id="sensor"><i></i><small>B1</small></div></div><div class="tank"><div class="tankfill" id="tankfill"></div><small>DEPÓSITO</small></div><div class="cylinder"><div class="cylbody"><div class="rod" id="cylRod"></div></div><small>CILINDRO</small></div></div>
+<div class="plantlegend"><span><i class="green"></i> Energizado</span><span><i class="grey"></i> Desligado</span><span><i class="blue"></i> Entrada / sensor</span></div></div>
+<div class="card equipmentlist"><b>ESTADO DOS EQUIPAMENTOS</b><div id="equipmentStates"></div><div class="divider"></div><b>CONTROLAR PROCESSO</b><p>As entradas podem ser alteradas no painel I/O do Editor Ladder.</p><button class="btn" id="goEditor">Abrir entradas e programa</button></div></div></section>
+<section class="page" id="page-variables"><div class="intro"><div><h2>Tabela de variáveis</h2><p>Monitorização das entradas, saídas, memórias, temporizadores e contadores.</p></div><button class="btn" id="addVariable">＋ Variável</button></div><div class="card tablecard"><table><thead><tr><th>Endereço</th><th>Nome</th><th>Tipo</th><th>Valor actual</th><th>Forçar</th></tr></thead><tbody id="variableRows"></tbody></table></div></section>
+<section class="page" id="page-library"><div class="intro"><div><h2>Biblioteca de componentes</h2><p>Símbolos técnicos e ilustrações físicas aproximadas.</p></div></div><div class="library" id="library"></div></section>
+<section class="page" id="page-academy"><div class="intro"><div><h2>Academia PLC</h2><p>Aprenda por exercícios progressivos. Carregue um exercício para iniciar.</p></div><span class="tag">FORMAÇÃO INTERACTIVA</span></div><div class="lessons" id="lessons"></div></section>
+<section class="page" id="page-diagnostics"><div class="intro"><div><h2>Diagnóstico e validação</h2><p>Verificação estrutural do programa e mensagens do ciclo de execução.</p></div><button class="btn primary" id="validate">Validar programa</button></div><div class="card diagnostics" id="diagnosticList"><p>Execute a validação para verificar o programa.</p></div></section>
+<section class="page" id="page-settings"><div class="intro"><div><h2>Regras e definições</h2><p>Arquitectura de simulação, compatibilidade e segurança.</p></div></div><div class="card rules"><h3>Modelo de execução</h3><ol><li>O simulador lê uma imagem das entradas digitais.</li><li>A lógica de cada rung é avaliada da esquerda para a direita.</li><li>Elementos em série correspondem a AND; ramificações paralelas correspondem a OR.</li><li>As bobinas actualizam Q ou M no fim da avaliação do rung.</li><li>Temporizadores e contadores actualizam estados a cada ciclo de varrimento.</li><li>As saídas são publicadas e sincronizadas com a simulação 2D.</li></ol><h3>Modos de representação</h3><p>Simbologia LD, ilustração PNG ou modo misto. As imagens são recursos didácticos e não diagramas de cablagem.</p><h3>Limites e segurança</h3><p>Este é um protótipo educativo. Não executa código em PLC físico, não é certificado IEC 61131-3 e não deve comandar máquinas reais, instalações eléctricas ou funções de segurança.</p><h3>Gestão de projecto</h3><div class="settingsactions"><button class="btn" id="exportJson">Exportar JSON</button><button class="btn" id="importJson">Importar JSON</button><input id="fileJson" type="file" accept=".json,application/json" hidden><button class="btn" id="exportPng">Exportar diagrama PNG</button><button class="btn" id="printPdf">Imprimir / PDF</button><button class="btn" id="newProject">Novo projecto</button></div></div></section>
+<footer>PLC LD Studio v0.3.0 <span>Open source · Educacional · Sem ligação a hardware</span></footer>
+</main></div><script src="app.js"></script></body></html>
